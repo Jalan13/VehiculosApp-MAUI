@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:VehiculosApp.ViewModels"
+             x:Class="VehiculosApp.Views.CatalogoPage"
+             Title="Catálogo de Vehículos"
+             BackgroundColor="#F1F5F9">
+
+    <ContentPage.BindingContext>
+        <vm:CatalogoViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <!-- CABECERA SUPERIOR OSCURA CON BUSCADOR Y FILTROS -->
+        <Border Grid.Row="0"
+                BackgroundColor="#111827"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 0,0,22,22"
+                Padding="16,12,16,18">
+            <Border.Shadow>
+                <Shadow Brush="#000000" Offset="0,4" Radius="10" Opacity="0.18"/>
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="12">
+
+                <!-- Barra de búsqueda -->
+                <Border BackgroundColor="#1F2937"
+                        Stroke="#374151"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="12,2">
+                    <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="8">
+                        <Label Text="🔍" VerticalOptions="Center" FontSize="15"/>
+                        <Entry Grid.Column="1"
+                               Text="{Binding TextoBusqueda}"
+                               Placeholder="Buscar marca, modelo, año o ciudad..."
+                               PlaceholderColor="#9CA3AF"
+                               TextColor="White"
+                               FontSize="14"
+                               ClearButtonVisibility="WhileEditing"/>
+                    </Grid>
+                </Border>
+
+                <!-- Selectores de Marca, Condición y botón Limpiar -->
+                <Grid ColumnDefinitions="*, *, Auto" ColumnSpacing="8">
+
+                    <!-- Filtro Marca -->
+                    <Border Grid.Column="0"
+                            BackgroundColor="#1F2937"
+                            Stroke="#374151"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="10,4">
+                        <VerticalStackLayout Spacing="0">
+                            <Label Text="MARCA" FontSize="9" FontAttributes="Bold" TextColor="#9CA3AF"/>
+                            <Picker ItemsSource="{Binding ListaMarcas}"
+                                    SelectedItem="{Binding MarcaSeleccionada}"
+                                    Title="Todas"
+                                    TextColor="White"
+                                    TitleColor="#9CA3AF"
+                                    FontSize="13"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Filtro Condición -->
+                    <Border Grid.Column="1"
+                            BackgroundColor="#1F2937"
+                            Stroke="#374151"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="10,4">
+                        <VerticalStackLayout Spacing="0">
+                            <Label Text="CONDICIÓN" FontSize="9" FontAttributes="Bold" TextColor="#9CA3AF"/>
+                            <Picker ItemsSource="{Binding ListaCondiciones}"
+                                    SelectedItem="{Binding CondicionSeleccionada}"
+                                    Title="Todas"
+                                    TextColor="White"
+                                    TitleColor="#9CA3AF"
+                                    FontSize="13"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Botón Reset -->
+                    <Button Grid.Column="2"
+                            Text="↺"
+                            Command="{Binding LimpiarFiltrosCommand}"
+                            BackgroundColor="#DC2626"
+                            TextColor="White"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            WidthRequest="46"
+                            CornerRadius="10"
+                            VerticalOptions="Fill"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- CONTADOR DE RESULTADOS -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, Auto" Padding="18,12,18,6">
+            <Label Text="{Binding ContadorTexto}"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="#475569"
+                   VerticalOptions="Center"/>
+            <Label Text="Toca para ver detalles"
+                   FontSize="11"
+                   TextColor="#94A3B8"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- LISTADO DE TARJETAS DE VEHÍCULOS -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding VehiculosFiltrados}"
+                        Margin="16,4,16,12"
+                        SelectionMode="Single"
+                        SelectionChanged="OnVehiculoSeleccionado">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="30" Spacing="8">
+                    <Label Text="No se encontraron vehículos" FontSize="17" FontAttributes="Bold" TextColor="#1E293B" HorizontalOptions="Center"/>
+                    <Label Text="Intenta limpiar los filtros o buscar otro modelo." FontSize="13" TextColor="#64748B" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,0,0,16"
+                            Padding="0"
+                            StrokeShape="RoundRectangle 16"
+                            BackgroundColor="White"
+                            Stroke="#E2E8F0"
+                            StrokeThickness="1">
+                        <Border.Shadow>
+                            <Shadow Brush="#0F172A" Offset="0,4" Radius="8" Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <Grid RowDefinitions="190, Auto">
+
+                            <!-- BLOQUE DE IMAGEN CON ETIQUETAS FLOTANTES -->
+                            <Grid Grid.Row="0" BackgroundColor="#E2E8F0">
+                                <Image Source="{Binding FotoSource}"
+                                       Aspect="AspectFill"
+                                       HorizontalOptions="Fill"
+                                       VerticalOptions="Fill"/>
+
+                                <!-- Badge superior izquierdo: Condición -->
+                                <Border BackgroundColor="#DC2626"
+                                        HorizontalOptions="Start"
+                                        VerticalOptions="Start"
+                                        Margin="12"
+                                        Padding="10,5"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 8">
+                                    <Label Text="{Binding condicion}"
+                                           TextColor="White"
+                                           FontSize="11"
+                                           FontAttributes="Bold"/>
+                                </Border>
+
+                                <!-- Badge superior derecho: Año -->
+                                <Border BackgroundColor="#CC111827"
+                                        HorizontalOptions="End"
+                                        VerticalOptions="Start"
+                                        Margin="12"
+                                        Padding="10,5"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 8">
+                                    <Label Text="{Binding año}"
+                                           TextColor="White"
+                                           FontSize="11"
+                                           FontAttributes="Bold"/>
+                                </Border>
+
+                                <!-- Etiqueta flotante inferior derecha: Precio -->
+                                <Border BackgroundColor="#111827"
+                                        HorizontalOptions="End"
+                                        VerticalOptions="End"
+                                        Margin="12"
+                                        Padding="12,6"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10">
+                                    <Label Text="{Binding PrecioFormateado}"
+                                           TextColor="#F8FAFC"
+                                           FontSize="16"
+                                           FontAttributes="Bold"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- CUERPO DE INFORMACIÓN DE LA TARJETA -->
+                            <VerticalStackLayout Grid.Row="1" Padding="14,12,14,14" Spacing="8">
+
+                                <!-- Título y Kilometraje -->
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding TituloCompleto}"
+                                           FontAttributes="Bold"
+                                           FontSize="18"
+                                           TextColor="#0F172A"
+                                           LineBreakMode="TailTruncation"/>
+
+                                    <Border Grid.Column="1"
+                                            BackgroundColor="#F1F5F9"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 6"
+                                            Padding="8,4"
+                                            VerticalOptions="Center">
+                                        <Label Text="{Binding KilometrajeFormateado}"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               TextColor="#475569"/>
+                                    </Border>
+                                </Grid>
+
+                                <!-- Ubicación GPS -->
+                                <HorizontalStackLayout Spacing="4">
+                                    <Label Text="📍" FontSize="12" VerticalOptions="Center"/>
+                                    <Label Text="{Binding ubicacion}"
+                                           FontSize="12"
+                                           TextColor="#2563EB"
+                                           FontAttributes="Bold"
+                                           LineBreakMode="TailTruncation"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <!-- Descripción (corregida en minúscula) -->
+                                <Label Text="{Binding descripcion}"
+                                       FontSize="13"
+                                       TextColor="#64748B"
+                                       MaxLines="2"
+                                       LineBreakMode="TailTruncation"/>
+
+                                <!-- Línea divisoria y pie de tarjeta -->
+                                <BoxView HeightRequest="1" Color="#F1F5F9" Margin="0,2"/>
+
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding vendedor, StringFormat='Vendedor: {0}'}"
+                                           FontSize="12"
+                                           TextColor="#64748B"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Grid.Column="1"
+                                           Text="Ver ficha →"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#DC2626"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

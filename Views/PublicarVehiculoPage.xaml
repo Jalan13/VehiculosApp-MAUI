@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosApp.Views.PublicarVehiculoPage"
+             Title="Publicar Vehículo"
+             BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Bloque 1: Datos del Vehículo -->
+            <Border Padding="16" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E5E7EB">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Datos del Vehículo" FontAttributes="Bold" FontSize="18" TextColor="#111827"/>
+
+                    <StackLayout>
+                        <Label Text="Marca" FontSize="12" TextColor="#4B5563"/>
+                        <Entry x:Name="TxtMarca" Placeholder="Ej. Toyota, Honda" TextColor="#111827"/>
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label Text="Modelo" FontSize="12" TextColor="#4B5563"/>
+                        <Entry x:Name="TxtModelo" Placeholder="Ej. Corolla, Civic" TextColor="#111827"/>
+                    </StackLayout>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="Año" FontSize="12" TextColor="#4B5563"/>
+                            <Entry x:Name="TxtAnio" Keyboard="Numeric" Placeholder="2022" TextColor="#111827"/>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="1">
+                            <Label Text="Precio ($USD)" FontSize="12" TextColor="#4B5563"/>
+                            <Entry x:Name="TxtPrecio" Keyboard="Numeric" Placeholder="15000" TextColor="#111827"/>
+                        </StackLayout>
+                    </Grid>
+
+                    <StackLayout>
+                        <Label Text="Kilometraje (km)" FontSize="12" TextColor="#4B5563"/>
+                        <Entry x:Name="TxtKilometraje" Keyboard="Numeric" Placeholder="25000" TextColor="#111827"/>
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label Text="Descripción" FontSize="12" TextColor="#4B5563"/>
+                        <Editor x:Name="TxtDescripcion" AutoSize="TextChanges" HeightRequest="90" Placeholder="Detalles sobre el estado del vehículo..." TextColor="#111827"/>
+                    </StackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Bloque 2: Sensor GPS (Ubicación) -->
+            <Border Padding="16" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E5E7EB">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Ubicación del Vehículo (GPS)" FontAttributes="Bold" FontSize="18" TextColor="#111827"/>
+
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                        <Entry x:Name="TxtUbicacion" 
+                               Grid.Column="0"
+                               Placeholder="Ciudad o coordenadas GPS" 
+                               TextColor="#111827"/>
+
+                        <Button Text="📍 GPS" 
+                                Grid.Column="1"
+                                BackgroundColor="#2563EB" 
+                                TextColor="White" 
+                                FontAttributes="Bold" 
+                                CornerRadius="8"
+                                Padding="14,0"
+                                Clicked="OnObtenerUbicacionClicked"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Bloque 3: Cámara y Galería -->
+            <Border Padding="16" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E5E7EB">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Fotos del Vehículo" FontAttributes="Bold" FontSize="18" TextColor="#111827"/>
+                    <Label Text="Toma una foto con la cámara o selecciona desde galería" FontSize="12" TextColor="#6B7280"/>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                        <Button Text="📸 Tomar Foto" 
+                                Grid.Column="0"
+                                BackgroundColor="#059669" 
+                                TextColor="White" 
+                                FontAttributes="Bold" 
+                                CornerRadius="8"
+                                Clicked="OnTomarFotoClicked"/>
+
+                        <Button Text="🖼️ Galería" 
+                                Grid.Column="1"
+                                BackgroundColor="#111827" 
+                                TextColor="White" 
+                                FontAttributes="Bold" 
+                                CornerRadius="8"
+                                Clicked="OnSeleccionarFotosClicked"/>
+                    </Grid>
+
+                    <Label x:Name="LblCantidadFotos" Text="Ninguna foto seleccionada" FontSize="13" TextColor="#DC2626" FontAttributes="Italic"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botón Publicar -->
+            <Button Text="Guardar Publicación" 
+                    BackgroundColor="#DC2626" 
+                    TextColor="White" 
+                    FontAttributes="Bold" 
+                    CornerRadius="10" 
+                    HeightRequest="50"
+                    Clicked="OnGuardarPublicacionClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

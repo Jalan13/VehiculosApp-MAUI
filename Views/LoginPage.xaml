@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosApp.Views.LoginPage"
+             BackgroundColor="#111827"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView VerticalOptions="Center">
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <!-- Logo o Ícono -->
+            <Image Source="carro1.png" HeightRequest="100" HorizontalOptions="Center"/>
+
+            <Label Text="Bienvenido de Nuevo" 
+                   FontSize="26" 
+                   FontAttributes="Bold" 
+                   TextColor="White" 
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Inicia sesión para ver o publicar vehículos" 
+                   FontSize="14" 
+                   TextColor="#9CA3AF" 
+                   HorizontalOptions="Center"/>
+
+            <!-- Formulario -->
+            <Border StrokeShape="RoundRectangle 12" BackgroundColor="#1F2937" Padding="20">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Correo Electrónico" TextColor="White" FontSize="12" FontAttributes="Bold"/>
+                    <Entry x:Name="TxtEmail" 
+                           Placeholder="correo@ejemplo.com" 
+                           PlaceholderColor="#6B7280" 
+                           TextColor="White" 
+                           Keyboard="Email"/>
+
+                    <Label Text="Contraseña" TextColor="White" FontSize="12" FontAttributes="Bold"/>
+                    <Entry x:Name="TxtPassword" 
+                           Placeholder="••••••••" 
+                           PlaceholderColor="#6B7280" 
+                           TextColor="White" 
+                           IsPassword="True"/>
+
+                    <Button Text="Iniciar Sesión" 
+                            BackgroundColor="#DC2626" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            CornerRadius="8" 
+                            Margin="0,10,0,0"
+                            Clicked="OnLoginClicked"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botón hacia Registro -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="¿No tienes cuenta?" TextColor="#9CA3AF"/>
+                <Label Text="Regístrate aquí" TextColor="#DC2626" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRegistrarseClicked"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

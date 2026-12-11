@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosApp.Views.DetalleVehiculoPage"
+             Title="Detalle del Vehículo"
+             BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <StackLayout Spacing="0">
+
+            <!-- Galeria / Carrusel de Imagenes -->
+            <Grid HeightRequest="260">
+                <!-- Carrusel Principal -->
+                <CarouselView x:Name="CarouselImagenes" Loop="True">
+                    <CarouselView.ItemTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding .}" Aspect="AspectFill" HorizontalOptions="Fill" VerticalOptions="Fill">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnFotoCarruselTapped" />
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </DataTemplate>
+                    </CarouselView.ItemTemplate>
+                </CarouselView>
+
+                <!-- Indicador de Puntos (Paginas) -->
+                <IndicatorView x:Name="IndicadorFotos" 
+                   IndicatorColor="#80FFFFFF" 
+                   SelectedIndicatorColor="#DC2626" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="End" 
+                   Margin="0,0,0,10"/>
+
+                <!-- Etiqueta de Condicion flotante sobre la foto -->
+                <Border HorizontalOptions="Start" VerticalOptions="Start" Margin="16" Padding="12,6" BackgroundColor="#DC2626" StrokeShape="RoundRectangle 8" Stroke="Transparent">
+                    <Label x:Name="LblCondicion" TextColor="White" FontSize="13" FontAttributes="Bold"/>
+                </Border>
+
+                <!-- Boton Izquierdo (Anterior) -->
+                <ImageButton Clicked="OnAnteriorFotoClicked"
+                 Source="https://img.icons8.com/ios-glyphs/30/ffffff/chevron-left.png"
+                 BackgroundColor="#80000000"
+                 CornerRadius="20"
+                 WidthRequest="40"
+                 HeightRequest="40"
+                 HorizontalOptions="Start"
+                 VerticalOptions="Center"
+                 Margin="12,0,0,0"
+                 Padding="8"/>
+
+                <!-- Boton Derecho (Siguiente) -->
+                <ImageButton Clicked="OnSiguienteFotoClicked"
+                 Source="https://img.icons8.com/ios-glyphs/30/ffffff/chevron-right.png"
+                 BackgroundColor="#80000000"
+                 CornerRadius="20"
+                 WidthRequest="40"
+                 HeightRequest="40"
+                 HorizontalOptions="End"
+                 VerticalOptions="Center"
+                 Margin="0,0,12,0"
+                 Padding="8"/>
+            </Grid>
+
+            <!-- Bloque Principal: Titulo y Precio -->
+            <Border Margin="16,16,16,8" Padding="16" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E5E7EB">
+                <StackLayout Spacing="6">
+                    <Label x:Name="LblTitulo" FontAttributes="Bold" FontSize="22" TextColor="#111827"/>
+                    <Label x:Name="LblPrecio" FontSize="20" FontAttributes="Bold" TextColor="#DC2626"/>
+
+                    <BoxView HeightRequest="1" Color="#E5E7EB" Margin="0,8"/>
+
+                    <Grid ColumnDefinitions="*, *">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="Kilometraje" FontSize="12" TextColor="#6B7280"/>
+                            <Label x:Name="LblKilometraje" FontSize="15" FontAttributes="Bold" TextColor="#1F2937"/>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="1">
+                            <Label Text="Condición" FontSize="12" TextColor="#6B7280"/>
+                            <Label x:Name="LblCondicionTexto" FontSize="15" FontAttributes="Bold" TextColor="#1F2937"/>
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Border>
+
+            <!-- Bloque de Descripcion -->
+            <Border Margin="16,8" Padding="16" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E5E7EB">
+                <StackLayout Spacing="8">
+                    <Label Text="Descripción" FontAttributes="Bold" FontSize="16" TextColor="#111827"/>
+                    <Label x:Name="LblDescripcion" FontSize="14" TextColor="#4B5563" LineHeight="1.2"/>
+                </StackLayout>
+            </Border>
+
+            <!-- Bloque de Contacto del Vendedor -->
+            <Border Margin="16,8,16,24" Padding="16" StrokeShape="RoundRectangle 12" BackgroundColor="#111827" Stroke="Transparent">
+                <StackLayout Spacing="12">
+                    <Label Text="Información del Vendedor" FontAttributes="Bold" FontSize="16" TextColor="White"/>
+
+                    <StackLayout Spacing="2">
+                        <Label x:Name="LblVendedor" FontSize="15" FontAttributes="Bold" TextColor="#F3F4F6"/>
+                        <Label x:Name="LblTelefono" FontSize="14" TextColor="#9CA3AF"/>
+                    </StackLayout>
+
+                    <Button Text="Contactar por Teléfono" 
+                            BackgroundColor="#DC2626" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            CornerRadius="8"
+                            Margin="0,6,0,0"/>
+                </StackLayout>
+            </Border>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

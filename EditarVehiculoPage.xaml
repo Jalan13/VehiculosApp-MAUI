@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosApp.Views.EditarVehiculoPage"
+             Title="Editar Publicación"
+             BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+            <Border Padding="16" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E5E7EB">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Modificar Datos del Vehículo" FontAttributes="Bold" FontSize="18" TextColor="#111827"/>
+
+                    <StackLayout>
+                        <Label Text="Marca" FontSize="12" TextColor="#4B5563"/>
+                        <Entry x:Name="TxtMarca" TextColor="#111827"/>
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label Text="Modelo" FontSize="12" TextColor="#4B5563"/>
+                        <Entry x:Name="TxtModelo" TextColor="#111827"/>
+                    </StackLayout>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="Año" FontSize="12" TextColor="#4B5563"/>
+                            <Entry x:Name="TxtAnio" Keyboard="Numeric" TextColor="#111827"/>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="1">
+                            <Label Text="Precio ($USD)" FontSize="12" TextColor="#4B5563"/>
+                            <Entry x:Name="TxtPrecio" Keyboard="Numeric" TextColor="#111827"/>
+                        </StackLayout>
+                    </Grid>
+
+                    <StackLayout>
+                        <Label Text="Kilometraje (km)" FontSize="12" TextColor="#4B5563"/>
+                        <Entry x:Name="TxtKilometraje" Keyboard="Numeric" TextColor="#111827"/>
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label Text="Ubicación" FontSize="12" TextColor="#4B5563"/>
+                        <Entry x:Name="TxtUbicacion" TextColor="#111827"/>
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label Text="Descripción" FontSize="12" TextColor="#4B5563"/>
+                        <Editor x:Name="TxtDescripcion" AutoSize="TextChanges" HeightRequest="90" TextColor="#111827"/>
+                    </StackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Guardar Cambios" 
+                    BackgroundColor="#2563EB" 
+                    TextColor="White" 
+                    FontAttributes="Bold" 
+                    CornerRadius="10" 
+                    HeightRequest="50"
+                    Clicked="OnGuardarCambiosClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

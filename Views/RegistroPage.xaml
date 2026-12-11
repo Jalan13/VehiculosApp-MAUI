@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosApp.Views.RegistroPage"
+             BackgroundColor="#111827"
+             Title="Crear Cuenta">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+            <Label Text="Regístrate" FontSize="24" FontAttributes="Bold" TextColor="White"/>
+            <Label Text="Crea tu cuenta para buscar y publicar autos" TextColor="#9CA3AF" FontSize="13"/>
+
+            <Border StrokeShape="RoundRectangle 12" BackgroundColor="#1F2937" Padding="20">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Nombre Completo" TextColor="White" FontSize="12" FontAttributes="Bold"/>
+                    <Entry x:Name="TxtNombre" TextColor="White" Placeholder="Juan Pérez" PlaceholderColor="#6B7280"/>
+
+                    <Label Text="Correo Electrónico" TextColor="White" FontSize="12" FontAttributes="Bold"/>
+                    <Entry x:Name="TxtEmail" TextColor="White" Placeholder="correo@ejemplo.com" PlaceholderColor="#6B7280" Keyboard="Email"/>
+
+                    <Label Text="Teléfono" TextColor="White" FontSize="12" FontAttributes="Bold"/>
+                    <Entry x:Name="TxtTelefono" TextColor="White" Placeholder="809-555-0000" PlaceholderColor="#6B7280" Keyboard="Telephone"/>
+
+                    <Label Text="Contraseña" TextColor="White" FontSize="12" FontAttributes="Bold"/>
+                    <Entry x:Name="TxtPassword" TextColor="White" IsPassword="True" Placeholder="••••••••" PlaceholderColor="#6B7280"/>
+
+                    <Button Text="Crear Cuenta" 
+                            BackgroundColor="#DC2626" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            CornerRadius="8" 
+                            Margin="0,15,0,0"
+                            Clicked="OnRegistrarClicked"/>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

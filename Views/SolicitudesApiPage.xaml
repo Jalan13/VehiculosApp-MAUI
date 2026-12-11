@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehiculosApp.Views.SolicitudesApiPage"
+             Title="Solicitudes (API REST)"
+             BackgroundColor="#F1F5F9">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- Formulario superior para POST / PUT -->
+        <Border Grid.Row="0" Margin="14,12,14,8" Padding="14" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E5E7EB">
+            <VerticalStackLayout Spacing="8">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label x:Name="LblTituloForm" 
+                           Text="Publicar Solicitud de Vehículo" 
+                           FontAttributes="Bold" 
+                           FontSize="16" 
+                           TextColor="#111827"
+                           VerticalOptions="Center"/>
+
+                    <Button Text="↻ GET" 
+                            Grid.Column="1"
+                            BackgroundColor="#111827" 
+                            TextColor="White" 
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            HeightRequest="32"
+                            Padding="12,0"
+                            CornerRadius="6"
+                            Clicked="OnRecargarGetClicked"/>
+                </Grid>
+
+                <Entry x:Name="TxtTituloSolicitud" 
+                       Placeholder="Ej. Busco Honda Civic 2020" 
+                       TextColor="#111827"/>
+
+                <Entry x:Name="TxtDetalleSolicitud" 
+                       Placeholder="Presupuesto, ciudad o detalles..." 
+                       TextColor="#111827"/>
+
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                    <Button x:Name="BtnGuardarApi"
+                            Text="Enviar Solicitud (POST)" 
+                            Grid.Column="0"
+                            BackgroundColor="#DC2626" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            CornerRadius="8"
+                            HeightRequest="42"
+                            Clicked="OnEnviarSolicitudClicked"/>
+
+                    <Button x:Name="BtnCancelarEdicion"
+                            Text="Cancelar" 
+                            Grid.Column="1"
+                            BackgroundColor="#6B7280" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            CornerRadius="8"
+                            HeightRequest="42"
+                            IsVisible="False"
+                            Clicked="OnCancelarEdicionClicked"/>
+                </Grid>
+
+                <ActivityIndicator x:Name="LoaderApi" IsRunning="False" IsVisible="False" Color="#DC2626" HeightRequest="24"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Listado de resultados obtenidos vía GET -->
+        <CollectionView x:Name="ListaSolicitudesApi" Grid.Row="1" Margin="14,0,14,10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 10" BackgroundColor="White" Stroke="#E5E7EB" Padding="12" Margin="0,0,0,10">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Titulo}" 
+                                   FontAttributes="Bold" 
+                                   FontSize="15" 
+                                   TextColor="#111827"/>
+
+                            <Label Text="{Binding Detalle}" 
+                                   FontSize="13" 
+                                   TextColor="#4B5563" 
+                                   MaxLines="2" 
+                                   LineBreakMode="TailTruncation"/>
+
+                            <HorizontalStackLayout Spacing="8" Margin="0,4,0,0">
+                                <Button Text="Editar (PUT)" 
+                                        BackgroundColor="#2563EB" 
+                                        TextColor="White" 
+                                        FontSize="11" 
+                                        FontAttributes="Bold"
+                                        HeightRequest="30" 
+                                        Padding="10,0"
+                                        CornerRadius="6"
+                                        Clicked="OnEditarPutClicked"
+                                        CommandParameter="{Binding .}"/>
+
+                                <Button Text="Eliminar (DELETE)" 
+                                        BackgroundColor="#DC2626" 
+                                        TextColor="White" 
+                                        FontSize="11" 
+                                        FontAttributes="Bold"
+                                        HeightRequest="30" 
+                                        Padding="10,0"
+                                        CornerRadius="6"
+                                        Clicked="OnEliminarDeleteClicked"
+                                        CommandParameter="{Binding .}"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

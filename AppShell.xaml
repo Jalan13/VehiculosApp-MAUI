@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Shell
+    x:Class="VehiculosApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:VehiculosApp.Views"
+    Title="VehiculosApp"
+    FlyoutBehavior="Flyout"
+    Shell.BackgroundColor="#111827"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Shell.UnselectedColor="#9CA3AF" 
+    Shell.DisabledColor="#4B5563">
+
+    <!-- Encabezado del Menú Lateral -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="140" BackgroundColor="#111827" Padding="20">
+            <StackLayout VerticalOptions="Center">
+                <Label Text="AutoVentas" FontSize="22" FontAttributes="Bold" TextColor="#DC2626"/>
+                <Label Text="Gestión de Vehículos" FontSize="13" TextColor="#9CA3AF"/>
+            </StackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Opciones del Menú Lateral -->
+    <FlyoutItem Title="Catálogo de Vehículos" Icon="https://img.icons8.com/ios-glyphs/30/ffffff/garage.png">
+        <ShellContent ContentTemplate="{DataTemplate views:CatalogoPage}" Route="CatalogoPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Publicar Vehículo" Icon="https://img.icons8.com/ios-glyphs/30/ffffff/plus-math.png">
+        <ShellContent ContentTemplate="{DataTemplate views:PublicarVehiculoPage}" Route="PublicarVehiculoPage" />
+    </FlyoutItem>
+    
+    <FlyoutItem Title="Mis Publicaciones" Icon="https://img.icons8.com/ios-glyphs/30/ffffff/list.png">
+        <ShellContent ContentTemplate="{DataTemplate views:MisPublicacionesPage}" Route="MisPublicacionesPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Solicitudes (API REST)" Icon="https://img.icons8.com/ios-glyphs/30/ffffff/cloud.png">
+        <ShellContent ContentTemplate="{DataTemplate views:SolicitudesApiPage}" Route="SolicitudesApiPage" />
+    </FlyoutItem>
+    <!-- Pie del Menú (Cerrar Sesión) -->
+    <Shell.FlyoutFooter>
+        <StackLayout Padding="20" BackgroundColor="#111827">
+            <Button Text="Cerrar Sesión" 
+                    BackgroundColor="#DC2626" 
+                    TextColor="White" 
+                    FontAttributes="Bold" 
+                    CornerRadius="8"
+                    Clicked="OnCerrarSesionClicked"/>
+        </StackLayout>
+    </Shell.FlyoutFooter>
+
+</Shell>
